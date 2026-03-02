@@ -1,154 +1,134 @@
 export type FallbackEntry = {
-  providers: string[]
-  model: string
-  variant?: string // Entry-specific variant (e.g., GPT→high, Opus→max)
-}
+  providers: string[];
+  model: string;
+  variant?: string; // Entry-specific variant (e.g., GPT→high, Opus→max)
+};
 
 export type ModelRequirement = {
-  fallbackChain: FallbackEntry[]
-  variant?: string // Default variant (used when entry doesn't specify one)
-  requiresModel?: string // If set, only activates when this model is available (fuzzy match)
-  requiresAnyModel?: boolean // If true, requires at least ONE model in fallbackChain to be available (or empty availability treated as unavailable)
-  requiresProvider?: string[] // If set, only activates when any of these providers is connected
-}
+  fallbackChain: FallbackEntry[];
+  variant?: string; // Default variant (used when entry doesn't specify one)
+  requiresModel?: string; // If set, only activates when this model is available (fuzzy match)
+  requiresAnyModel?: boolean; // If true, requires at least ONE model in fallbackChain to be available (or empty availability treated as unavailable)
+  requiresProvider?: string[]; // If set, only activates when any of these providers is connected
+};
+
+// OpenCode Go Models Configuration
+// Using opencode-go/ prefix for Go subscription models
+// Pricing: $10/month for Kimi K2.5, GLM-5, MiniMax M2.5
 
 export const AGENT_MODEL_REQUIREMENTS: Record<string, ModelRequirement> = {
   sisyphus: {
     fallbackChain: [
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["opencode"], model: "kimi-k2.5-free" },
-      { providers: ["zai-coding-plan", "opencode"], model: "glm-5" },
-      { providers: ["opencode"], model: "big-pickle" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
     ],
     requiresAnyModel: true,
   },
   hephaestus: {
     fallbackChain: [
-      { providers: ["openai", "venice", "opencode"], model: "gpt-5.3-codex", variant: "medium" },
-      { providers: ["github-copilot"], model: "gpt-5.2", variant: "medium" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
-    requiresProvider: ["openai", "github-copilot", "venice", "opencode"],
+    requiresProvider: ["opencode"],
   },
   oracle: {
     fallbackChain: [
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2", variant: "high" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
     ],
   },
-   librarian: {
-     fallbackChain: [
-       { providers: ["google", "github-copilot", "opencode"], model: "gemini-3-flash" },
-       { providers: ["opencode"], model: "minimax-m2.5-free" },
-       { providers: ["opencode"], model: "big-pickle" },
-     ],
-   },
+  librarian: {
+    fallbackChain: [
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+    ],
+  },
   explore: {
     fallbackChain: [
-      { providers: ["github-copilot"], model: "grok-code-fast-1" },
-      { providers: ["opencode"], model: "minimax-m2.5-free" },
-      { providers: ["anthropic", "opencode"], model: "claude-haiku-4-5" },
-      { providers: ["opencode"], model: "gpt-5-nano" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
     ],
   },
   "multimodal-looker": {
     fallbackChain: [
-      { providers: ["opencode"], model: "kimi-k2.5-free" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3-flash" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2" },
-      { providers: ["zai-coding-plan"], model: "glm-4.6v" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5-nano" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
     ],
   },
   prometheus: {
     fallbackChain: [
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2", variant: "high" },
-      { providers: ["opencode"], model: "kimi-k2.5-free" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
   },
   metis: {
     fallbackChain: [
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["opencode"], model: "kimi-k2.5-free" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2", variant: "high" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
   },
   momus: {
     fallbackChain: [
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2", variant: "medium" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
   },
   atlas: {
     fallbackChain: [
-      { providers: ["opencode"], model: "kimi-k2.5-free" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-sonnet-4-6" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
     ],
   },
-}
+};
 
 export const CATEGORY_MODEL_REQUIREMENTS: Record<string, ModelRequirement> = {
   "visual-engineering": {
     fallbackChain: [
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
-      { providers: ["zai-coding-plan", "opencode"], model: "glm-5" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
     ],
   },
   ultrabrain: {
     fallbackChain: [
-      { providers: ["openai", "opencode"], model: "gpt-5.3-codex", variant: "xhigh" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
   },
   deep: {
     fallbackChain: [
-      { providers: ["openai", "opencode"], model: "gpt-5.3-codex", variant: "medium" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
-    requiresModel: "gpt-5.3-codex",
   },
   artistry: {
     fallbackChain: [
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro", variant: "high" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
     ],
-    requiresModel: "gemini-3.1-pro",
   },
   quick: {
     fallbackChain: [
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-haiku-4-5" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3-flash" },
-      { providers: ["opencode"], model: "gpt-5-nano" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
     ],
   },
   "unspecified-low": {
     fallbackChain: [
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-sonnet-4-6" },
-      { providers: ["openai", "opencode"], model: "gpt-5.3-codex", variant: "medium" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3-flash" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
     ],
   },
   "unspecified-high": {
     fallbackChain: [
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-opus-4-6", variant: "max" },
-      { providers: ["openai", "github-copilot", "opencode"], model: "gpt-5.2", variant: "high" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3.1-pro" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/glm-5" },
     ],
   },
   writing: {
     fallbackChain: [
-      { providers: ["opencode"], model: "kimi-k2.5-free" },
-      { providers: ["google", "github-copilot", "opencode"], model: "gemini-3-flash" },
-      { providers: ["anthropic", "github-copilot", "opencode"], model: "claude-sonnet-4-6" },
+      { providers: ["opencode"], model: "opencode-go/kimi-k2.5" },
+      { providers: ["opencode"], model: "opencode-go/minimax-m2.5" },
     ],
   },
-}
+};
